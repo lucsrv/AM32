@@ -928,7 +928,7 @@ void commutate()
     
 #ifdef USE_PULSE_OUT
 	if(step == 1 || step == 4  ){
-    WRITE_REG(RPM_PULSE_PORT->odata, READ_REG(RPM_PULSE_PORT->odata) ^ RPM_PULSE_PIN);
+  RPM_PULSE_PORT->odt ^= RPM_PULSE_PIN;
 	}
 #endif
 }
