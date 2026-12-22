@@ -928,10 +928,10 @@ void commutate()
     
 #ifdef USE_PULSE_OUT
     if(step == 1 || step == 4  ){
-#ifdef MCU_AT32
+#if defined(MCU_AT421) || defined(MCU_AT415)
         RPM_PULSE_PORT->odt ^= RPM_PULSE_PIN;
 #else
-        WRITE_REG(RPM_PULSE_PORT->ODR, READ_REG(RPM_PULSE_PORT->ODR) ^ RPM_PULSE_PIN);
+        RPM_PULSE_PORT->ODR ^= RPM_PULSE_PIN;
 #endif
     }
 #endif
