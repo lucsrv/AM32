@@ -964,16 +964,6 @@
 #endif
 
 #ifdef F4A_4IN1_F421
-#define FIRMWARE_NAME "F4A 4in1    "
-#define FILE_NAME "F4A_4IN1_F421"
-#define DEAD_TIME 75
-#define HARDWARE_GROUP_AT_540
-#define HARDWARE_GROUP_AT_E
-#define USE_SERIAL_TELEMETRY
-#define USE_PA14_TELEMETRY
-#endif
-
-#ifdef F4A_4IN1_F421
 #define FIRMWARE_NAME "F4A RPM TEST"
 #define FILE_NAME "F4A_4IN1_F421"
 #define DEAD_TIME 75
