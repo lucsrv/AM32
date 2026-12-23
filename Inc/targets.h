@@ -973,7 +973,7 @@
 //#define USE_PA14_TELEMETRY
 #define USE_PULSE_OUT
 #define RPM_PULSE_PORT GPIOB
-#define RPM_PULSE_PIN  GPIO_PINS_8
+#define RPM_PULSE_PIN  GPIO_PINS_6
 #endif
 
 
