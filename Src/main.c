@@ -2100,7 +2100,8 @@ int main(void)
         static uint32_t blink_ctr;
         if(++blink_ctr > 500000){
             blink_ctr = 0;
-            GPIOB->odt ^= GPIO_PINS_8;
+            GPIOA->odt ^= GPIO_PINS_1 | GPIO_PINS_2 | GPIO_PINS_3 | GPIO_PINS_15;
+            GPIOB->odt ^= GPIO_PINS_3 | GPIO_PINS_4 | GPIO_PINS_5;
         }
 #endif
         
