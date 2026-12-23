@@ -2096,7 +2096,16 @@ int main(void)
 #endif
 
     while (1) {
-e_com_time = ((commutation_intervals[0] + commutation_intervals[1] + commutation_intervals[2] + commutation_intervals[3] + commutation_intervals[4] + commutation_intervals[5]) + 4) >> 1; // COMMUTATION INTERVAL IS 0.5US INCREMENTS 
+        static uint32_t blink_ctr;
+        if(++blink_ctr > 500000){
+            blink_ctr = 0;
+#if defined(MCU_AT421) || defined(MCU_AT415)
+            GPIOB->odt ^= GPIO_PINS_8;
+#else
+            GPIOB->ODR ^= GPIO_PINS_8;
+#endif
+        }
+      e_com_time = ((commutation_intervals[0] + commutation_intervals[1] + commutation_intervals[2] + commutation_intervals[3] + commutation_intervals[4] + commutation_intervals[5]) + 4) >> 1; // COMMUTATION INTERVAL IS 0.5US INCREMENTS 
 
 #if defined(FIXED_DUTY_MODE) || defined(FIXED_SPEED_MODE)
         setInput();
